@@ -1,0 +1,25 @@
+<p-toast />
+<div class="page-card">
+    <h2>Registrar Autor</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+        <div class="field">
+            <label>Nombres</label>
+            <input pInputText formControlName="firstName" placeholder="Nombres del autor" />
+        </div>
+
+        <div class="field">
+            <label>Apellidos</label>
+            <input pInputText formControlName="surName" placeholder="Apellidos del autor" />
+        </div>
+
+        <div class="field full">
+            <label>Nacionalidad</label>
+            <input pInputText formControlName="nationality" placeholder="Nacionalidad (opcional)" />
+        </div>
+
+        <div class="field full">
+            <button pButton type="submit" label="Registrar Autor" [disabled]="form.invalid"></button>
+        </div>
+    </form>
+</div>

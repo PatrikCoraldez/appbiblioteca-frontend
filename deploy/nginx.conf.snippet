@@ -1,0 +1,10 @@
+# ============================================================
+# Fragmento a pegar dentro del bloque server{} de nginx.conf
+# (en Windows: C:\nginx\conf\nginx.conf)
+# Reemplaza el "location /" que viene por defecto por este.
+# ============================================================
+location / {
+    root   html;
+    index  index.html index.htm;
+    try_files $uri $uri/ /index.html;
+}

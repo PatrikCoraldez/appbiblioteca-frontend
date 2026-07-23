@@ -1,0 +1,35 @@
+<p-toast />
+<div class="page-card">
+    <h2>Registrar Libro</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+        <div class="field">
+            <label>Categoría</label>
+            <p-select [options]="listCategory" optionLabel="name" optionValue="idCategory" formControlName="idCategory" placeholder="Selecciona una categoría" styleClass="w-full"></p-select>
+        </div>
+
+        <div class="field">
+            <label>Autor(es)</label>
+            <p-multiselect [options]="listAuthor" optionLabel="fullName" optionValue="idAuthor" formControlName="idAuthorList" placeholder="Selecciona uno o varios autores" display="chip" styleClass="w-full"></p-multiselect>
+        </div>
+
+        <div class="field full">
+            <label>Título</label>
+            <input pInputText formControlName="title" placeholder="Título del libro" />
+        </div>
+
+        <div class="field full">
+            <label>Descripción</label>
+            <textarea pTextarea formControlName="description" rows="3" placeholder="Descripción (opcional)"></textarea>
+        </div>
+
+        <div class="field">
+            <label>Total de ejemplares</label>
+            <p-inputnumber formControlName="totalCopies" [min]="1" styleClass="w-full"></p-inputnumber>
+        </div>
+
+        <div class="field full">
+            <button pButton type="submit" label="Registrar Libro" [disabled]="form.invalid"></button>
+        </div>
+    </form>
+</div>

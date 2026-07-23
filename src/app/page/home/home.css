@@ -1,0 +1,34 @@
+.intro {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+::ng-deep .module-card {
+    height: 100%;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+::ng-deep .module-card .p-card-body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+::ng-deep .module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+    font-size: 1.75rem;
+    color: #52796f;
+    margin-bottom: 0.5rem;
+}

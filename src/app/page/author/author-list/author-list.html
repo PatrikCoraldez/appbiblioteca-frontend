@@ -1,0 +1,25 @@
+<div class="page-card wide">
+    <h2>Autores</h2>
+
+    <p-table [value]="listAuthor" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Nacionalidad</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item>
+            <tr>
+                <td>{{item.firstName}}</td>
+                <td>{{item.surName}}</td>
+                <td>{{item.nationality}}</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="3">No hay autores registrados.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

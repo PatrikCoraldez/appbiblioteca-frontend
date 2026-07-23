@@ -1,0 +1,10 @@
+# ============================================================
+# Colocar este archivo dentro de la carpeta raíz servida por Apache
+# (ej. C:\xampp\htdocs\ o /var/www/html/), junto al index.html compilado.
+# Requiere mod_rewrite habilitado (a2enmod rewrite) y AllowOverride All.
+# ============================================================
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

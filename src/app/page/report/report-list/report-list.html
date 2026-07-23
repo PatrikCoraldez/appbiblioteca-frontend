@@ -1,0 +1,29 @@
+<div class="page-card wide">
+<h2>Listado de Reportes</h2>
+
+<p-table [value]="listReport" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Código</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-item>
+        <tr>
+            <td>{{item.code}}</td>
+            <td>{{item.description}}</td>
+            <td>{{item.categoryName}}</td>
+            <td><p-tag [value]="item.status"></p-tag></td>
+            <td>{{item.createdAt}}</td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="5">No hay reportes registrados.</td>
+        </tr>
+    </ng-template>
+</p-table>
+</div>

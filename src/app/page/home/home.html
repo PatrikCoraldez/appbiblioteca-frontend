@@ -1,0 +1,12 @@
+<h2>Bienvenido al Sistema de Biblioteca</h2>
+<p class="intro">{{welcomeText}}</p>
+
+<div class="cards-grid">
+    @for(card of cards; track card.route) {
+        <p-card [routerLink]="card.route" styleClass="module-card">
+            <div class="card-icon"><i class="pi {{card.icon}}"></i></div>
+            <h3>{{card.title}}</h3>
+            <p>{{card.description}}</p>
+        </p-card>
+    }
+</div>

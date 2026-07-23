@@ -1,0 +1,53 @@
+<p-toast />
+<p-confirmdialog />
+
+<ng-container *ngIf="router.url !== '/login'">
+    <div class="layout-container">
+        <header class="layout-topbar">
+            <div class="topbar-left">
+                <span class="app-logo">📚 BIBLIOTECA</span>
+
+                <div class="main-menu-trigger">
+                    <button pButton type="button" icon="pi pi-bars" label="Menú" class="p-button-text menu-toggle-btn" (click)="mainMenu.toggle($event)"></button>
+                    <p-menu #mainMenu [model]="mainMenuItems" [popup]="true" />
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="notification-wrapper" (click)="notificationMenu.toggle($event)">
+                    <p-button
+                        icon="pi pi-bell"
+                        [text]="true"
+                        severity="contrast" />
+                    @if (overdueCount > 0) {
+                        <span class="notification-badge">{{overdueCount}}</span>
+                    }
+                </div>
+                <p-menu #notificationMenu [model]="notificationItems" [popup]="true" />
+
+                <div class="user-profile" (click)="menu.toggle($event)">
+                    <p-avatar
+                        icon="pi pi-user"
+                        shape="circle" />
+                    <span class="username">{{displayName}} <small class="role-badge">{{roleLabel}}</small></span>
+                    <i class="pi pi-angle-down"></i>
+                </div>
+
+                <p-menu
+                    #menu
+                    [model]="profileItems"
+                    [popup]="true" />
+            </div>
+        </header>
+
+        <div class="layout-body">
+            <main class="layout-main">
+                <div class="content-wrapper">
+                    <router-outlet />
+                </div>
+            </main>
+        </div>
+    </div>
+</ng-container>
+
+<router-outlet *ngIf="router.url === '/login'"></router-outlet>

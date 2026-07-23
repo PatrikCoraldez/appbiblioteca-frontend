@@ -1,0 +1,114 @@
+<p-toast />
+<div class="page-card">
+    <h2>Registrar Préstamo</h2>
+    <p class="intro">Los préstamos se registran por DNI del lector. Si el DNI no está registrado, se creará automáticamente.</p>
+
+<form [formGroup]="dniForm" (ngSubmit)="onSearchDni()" class="form-grid">
+    <div class="field">
+        <label>DNI del lector</label>
+        <input
+            pInputText
+            formControlName="dni"
+            placeholder="Ej. 71234567"
+            maxlength="8"
+            (input)="onChangeDni()" />
+        @if (dniForm.get('dni')?.touched && dniForm.get('dni')?.invalid) {
+            <small class="error-text">Ingresa un DNI válido de 8 dígitos.</small>
+        }
+    </div>
+
+    <div class="field" style="justify-content: flex-end;">
+        <button
+            pButton
+            type="submit"
+            [label]="searching ? 'Buscando...' : 'Buscar lector'"
+            [disabled]="dniForm.invalid || searching"
+            severity="secondary">
+        </button>
+    </div>
+</form>
+
+@if (searched && memberFound) {
+    <div class="member-info found">
+        <i class="pi pi-check-circle"></i>
+        <span>Lector encontrado: <strong>{{ memberData.firstName }} {{ memberData.surName }}</strong>
+            ({{ memberData.activeLoanCount }} préstamo(s) activo(s))</span>
+    </div>
+}
+
+@if (searched && !memberFound) {
+    <div class="member-info not-found">
+        <i class="pi pi-info-circle"></i>
+        <span>No existe un lector con este DNI. Completa sus datos para registrarlo junto con el préstamo.</span>
+    </div>
+
+    <form [formGroup]="memberForm" class="form-grid">
+        <div class="field">
+            <label>Nombres</label>
+            <input pInputText formControlName="firstName" placeholder="Nombres" />
+        </div>
+
+        <div class="field">
+            <label>Apellidos</label>
+            <input pInputText formControlName="surName" placeholder="Apellidos" />
+        </div>
+
+        <div class="field">
+            <label>Correo electrónico</label>
+            <input pInputText formControlName="email" placeholder="Correo (opcional)" />
+        </div>
+
+        <div class="field">
+            <label>Teléfono</label>
+            <input pInputText formControlName="phone" placeholder="Teléfono (opcional)" />
+        </div>
+    </form>
+}
+
+@if (searched) {
+    <form [formGroup]="loanForm" (ngSubmit)="onSubmit()" class="form-grid">
+        <div class="field full">
+            <label>Libro</label>
+            <p-autoComplete
+                [(ngModel)]="selectedBook"
+                [ngModelOptions]="{ standalone: true }"
+                [suggestions]="filteredBooks"
+                (completeMethod)="filterBooks($event)"
+                (onSelect)="onBookSelect($event)"
+                field="title"
+                [minLength]="2"
+                [delay]="0"
+                placeholder="Escribe al menos 2 letras del título..."
+                [forceSelection]="true"
+                styleClass="w-full"
+                inputStyleClass="w-full">
+                <ng-template let-book pTemplate="item">
+                    <div class="book-option">
+                        <span class="book-option-title">{{ book.title }}</span>
+                        <span class="book-option-meta">{{ book.authorFullName }} · {{ book.availableCopies }} disponible(s)</span>
+                    </div>
+                </ng-template>
+            </p-autoComplete>
+            @if (searchingBooks) {
+                <small class="hint-text">Buscando...</small>
+            } @else {
+                <small class="hint-text">Solo se muestran libros con ejemplares disponibles.</small>
+            }
+        </div>
+
+        <div class="field full">
+            <label>Observaciones de entrega (opcional)</label>
+            <textarea
+                pTextarea
+                formControlName="observations"
+                rows="3"
+                placeholder="Ej. Libro en buen estado, ligero desgaste en la tapa...">
+            </textarea>
+        </div>
+
+        <div class="field full">
+            <button pButton type="submit" label="Registrar Préstamo" [disabled]="!canSubmitLoan"></button>
+        </div>
+    </form>
+}
+</div>
