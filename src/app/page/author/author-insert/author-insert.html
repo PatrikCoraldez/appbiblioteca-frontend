@@ -4,18 +4,18 @@
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
         <div class="field">
-            <label>Nombres</label>
-            <input pInputText formControlName="firstName" placeholder="Nombres del autor" />
+            <label for="firstName">Nombres</label>
+            <input id="firstName" pInputText formControlName="firstName" placeholder="Nombres del autor" />
         </div>
 
         <div class="field">
-            <label>Apellidos</label>
-            <input pInputText formControlName="surName" placeholder="Apellidos del autor" />
+            <label for="surName">Apellidos</label>
+            <input id="surName" pInputText formControlName="surName" placeholder="Apellidos del autor" />
         </div>
 
         <div class="field full">
-            <label>Nacionalidad</label>
-            <input pInputText formControlName="nationality" placeholder="Nacionalidad (opcional)" />
+            <label for="nationality">Nacionalidad</label>
+            <input id="nationality" pInputText formControlName="nationality" placeholder="Nacionalidad (opcional)" />
         </div>
 
         <div class="field full">

@@ -4,27 +4,27 @@
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
         <div class="field">
-            <label>Categoría</label>
-            <p-select [options]="listCategory" optionLabel="name" optionValue="idCategory" formControlName="idCategory" placeholder="Selecciona una categoría" styleClass="w-full"></p-select>
+            <label for="idCategory">Categoría</label>
+            <p-select inputId="idCategory" [options]="listCategory" optionLabel="name" optionValue="idCategory" formControlName="idCategory" placeholder="Selecciona una categoría" styleClass="w-full"></p-select>
         </div>
 
         <div class="field">
-            <label>Nombre completo</label>
-            <input pInputText formControlName="personFullName" placeholder="Tu nombre completo" />
+            <label for="personFullName">Nombre completo</label>
+            <input id="personFullName" pInputText formControlName="personFullName" placeholder="Tu nombre completo" />
         </div>
 
         <div class="field full">
-            <label>Título sugerido</label>
-            <input pInputText formControlName="title" placeholder="Título del libro" />
+            <label for="title">Título sugerido</label>
+            <input id="title" pInputText formControlName="title" placeholder="Título del libro" />
         </div>
 
         <div class="field full">
-            <label>Descripción / motivo</label>
-            <textarea pTextarea formControlName="description" rows="4" placeholder="Explica por qué recomiendas este libro"></textarea>
+            <label for="description">Descripción / motivo</label>
+            <textarea id="description" pTextarea formControlName="description" rows="4" placeholder="Explica por qué recomiendas este libro"></textarea>
         </div>
 
         <div class="field full">
-            <label>Archivos adjuntos (opcional)</label>
+            <span class="field-label">Archivos adjuntos (opcional)</span>
             <p-fileupload mode="basic" name="files" [multiple]="true" chooseLabel="Seleccionar archivos" (onSelect)="onFileSelect($event)" [auto]="false" [customUpload]="true"></p-fileupload>
         </div>
 

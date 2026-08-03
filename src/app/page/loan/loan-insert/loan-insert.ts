@@ -22,12 +22,12 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   styleUrl: './loan-insert.css'
 })
 export class LoanInsert implements OnInit {
-  private fb = inject(FormBuilder);
-  private loanService = inject(LoanService);
-  private bookService = inject(BookService);
-  private memberService = inject(MemberService);
-  private messageService = inject(MessageService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly fb = inject(FormBuilder);
+  private readonly loanService = inject(LoanService);
+  private readonly bookService = inject(BookService);
+  private readonly memberService = inject(MemberService);
+  private readonly messageService = inject(MessageService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   dniForm: FormGroup = this.fb.group({
     dni: ['', [Validators.required, Validators.pattern(/^\d{8}$/)]]
@@ -48,7 +48,7 @@ export class LoanInsert implements OnInit {
   // Búsqueda de libro por nombre contra el servidor (no carga los +1000 libros al navegador)
   filteredBooks: any[] = [];
   searchingBooks = false;
-  private bookQuery$ = new Subject<string>();
+  private readonly bookQuery$ = new Subject<string>();
 
   // Libro elegido en el buscador
   selectedBook: any = null;

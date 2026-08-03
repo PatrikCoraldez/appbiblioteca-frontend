@@ -4,9 +4,9 @@ import { environment } from '../environments/environments';
 
 @Injectable({ providedIn: 'root' })
 export class MemberService {
-  private apiUrl = `${environment.urlBase}/member`;
+  private readonly apiUrl = `${environment.urlBase}/member`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   search(dni: string) {
     return this.http.get(`${this.apiUrl}/search/${dni}`);

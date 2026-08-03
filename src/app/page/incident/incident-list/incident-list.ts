@@ -1,20 +1,18 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { IssueTable } from '../../issue-table/issue-table';
 import { IncidentService } from '../../../services/incident.service';
 import { OptionMenuService } from '../../../observable/option-menu/option-menu.service';
 
 @Component({
   selector: 'app-incident-list',
   standalone: true,
-  imports: [CommonModule, TableModule, TagModule],
-  templateUrl: './incident-list.html',
-  styleUrl: './incident-list.css'
+  imports: [CommonModule, IssueTable],
+  templateUrl: './incident-list.html'
 })
 export class IncidentList implements OnInit {
-  private incidentService = inject(IncidentService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly incidentService = inject(IncidentService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listIncident: any[] = [];
 

@@ -8,16 +8,16 @@ import { environment } from '../environments/environments';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = `${environment.urlBase}/auth`;
-  private tokenKey = 'access_token';
-  private refreshTokenKey = 'refresh_token';
-  private roleKey = 'user_role';
-  private usernameKey = 'username';
+  private readonly apiUrl = `${environment.urlBase}/auth`;
+  private readonly tokenKey = 'access_token';
+  private readonly refreshTokenKey = 'refresh_token';
+  private readonly roleKey = 'user_role';
+  private readonly usernameKey = 'username';
 
-  private isAuthenticatedSubject = new BehaviorSubject<boolean>(this.hasToken());
-  public isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
+  private readonly isAuthenticatedSubject = new BehaviorSubject<boolean>(this.hasToken());
+  public readonly isAuthenticated$ = this.isAuthenticatedSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   login(username: string, password: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/login`, { username, password }).pipe(

@@ -4,9 +4,9 @@ import { environment } from '../environments/environments';
 
 @Injectable({ providedIn: 'root' })
 export class ReportService {
-  private apiUrl = `${environment.urlBase}/report`;
+  private readonly apiUrl = `${environment.urlBase}/report`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   getAll() {
     return this.http.get(`${this.apiUrl}/getall`);

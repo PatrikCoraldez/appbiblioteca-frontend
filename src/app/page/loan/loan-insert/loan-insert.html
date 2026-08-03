@@ -5,8 +5,9 @@
 
 <form [formGroup]="dniForm" (ngSubmit)="onSearchDni()" class="form-grid">
     <div class="field">
-        <label>DNI del lector</label>
+        <label for="dni">DNI del lector</label>
         <input
+            id="dni"
             pInputText
             formControlName="dni"
             placeholder="Ej. 71234567"
@@ -44,23 +45,23 @@
 
     <form [formGroup]="memberForm" class="form-grid">
         <div class="field">
-            <label>Nombres</label>
-            <input pInputText formControlName="firstName" placeholder="Nombres" />
+            <label for="memberFirstName">Nombres</label>
+            <input id="memberFirstName" pInputText formControlName="firstName" placeholder="Nombres" />
         </div>
 
         <div class="field">
-            <label>Apellidos</label>
-            <input pInputText formControlName="surName" placeholder="Apellidos" />
+            <label for="memberSurName">Apellidos</label>
+            <input id="memberSurName" pInputText formControlName="surName" placeholder="Apellidos" />
         </div>
 
         <div class="field">
-            <label>Correo electrónico</label>
-            <input pInputText formControlName="email" placeholder="Correo (opcional)" />
+            <label for="memberEmail">Correo electrónico</label>
+            <input id="memberEmail" pInputText formControlName="email" placeholder="Correo (opcional)" />
         </div>
 
         <div class="field">
-            <label>Teléfono</label>
-            <input pInputText formControlName="phone" placeholder="Teléfono (opcional)" />
+            <label for="memberPhone">Teléfono</label>
+            <input id="memberPhone" pInputText formControlName="phone" placeholder="Teléfono (opcional)" />
         </div>
     </form>
 }
@@ -68,8 +69,9 @@
 @if (searched) {
     <form [formGroup]="loanForm" (ngSubmit)="onSubmit()" class="form-grid">
         <div class="field full">
-            <label>Libro</label>
+            <label for="bookAutocomplete">Libro</label>
             <p-autoComplete
+                inputId="bookAutocomplete"
                 [(ngModel)]="selectedBook"
                 [ngModelOptions]="{ standalone: true }"
                 [suggestions]="filteredBooks"
@@ -97,8 +99,9 @@
         </div>
 
         <div class="field full">
-            <label>Observaciones de entrega (opcional)</label>
+            <label for="observations">Observaciones de entrega (opcional)</label>
             <textarea
+                id="observations"
                 pTextarea
                 formControlName="observations"
                 rows="3"

@@ -3,7 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class OptionMenuService {
-  private subject = new BehaviorSubject<string>('');
+  private readonly subject = new BehaviorSubject<string>('');
 
   data$() {
     return this.subject.asObservable();

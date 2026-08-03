@@ -9,12 +9,11 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   selector: 'app-book-list',
   standalone: true,
   imports: [CommonModule, TableModule, TagModule],
-  templateUrl: './book-list.html',
-  styleUrl: './book-list.css'
+  templateUrl: './book-list.html'
 })
 export class BookList implements OnInit {
-  private bookService = inject(BookService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly bookService = inject(BookService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listBook: any[] = [];
 

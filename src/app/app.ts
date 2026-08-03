@@ -30,11 +30,11 @@ import { LoanService } from './services/loan.service';
 	styleUrls: ['./app.css']
 })
 export class App implements OnInit {
-	private changeDetectorRef = inject(ChangeDetectorRef);
-	private messageService = inject(MessageService);
-	private optionMenuService = inject(OptionMenuService);
-	private authService = inject(AuthService);
-	private loanService = inject(LoanService);
+	private readonly changeDetectorRef = inject(ChangeDetectorRef);
+	private readonly messageService = inject(MessageService);
+	private readonly optionMenuService = inject(OptionMenuService);
+	private readonly authService = inject(AuthService);
+	private readonly loanService = inject(LoanService);
 	public router = inject(Router);
 
 	// 'roles: []' significa visible para cualquier usuario autenticado

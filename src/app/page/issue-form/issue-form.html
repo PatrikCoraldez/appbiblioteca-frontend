@@ -1,0 +1,41 @@
+<p-toast />
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+    <div class="field">
+        <label for="idCategory">Categoría</label>
+        <p-select inputId="idCategory" [options]="listCategory" optionLabel="name" optionValue="idCategory" formControlName="idCategory" placeholder="Selecciona una categoría" styleClass="w-full"></p-select>
+    </div>
+
+    <div class="field">
+        <label for="idBook">Libro relacionado (opcional)</label>
+        <p-select inputId="idBook" [options]="listBook" optionLabel="title" optionValue="idBook" formControlName="idBook" placeholder="Selecciona un libro" styleClass="w-full"></p-select>
+    </div>
+
+    <div class="field">
+        <label for="reporterFullName">Nombre de quien reporta</label>
+        <input id="reporterFullName" pInputText formControlName="reporterFullName" placeholder="Tu nombre completo" />
+    </div>
+
+    <div class="field">
+        <label for="personFullName">Persona involucrada (opcional)</label>
+        <input id="personFullName" pInputText formControlName="personFullName" placeholder="Nombre de la persona involucrada" />
+    </div>
+
+    <div class="field">
+        <label for="issueDate">{{dateLabel}}</label>
+        <p-datepicker inputId="issueDate" formControlName="issueDate" dateFormat="yy-mm-dd" styleClass="w-full"></p-datepicker>
+    </div>
+
+    <div class="field full">
+        <label for="description">Descripción</label>
+        <textarea id="description" pTextarea formControlName="description" rows="4" [placeholder]="descriptionPlaceholder"></textarea>
+    </div>
+
+    <div class="field full">
+        <span class="field-label">Archivos adjuntos (opcional)</span>
+        <p-fileupload mode="basic" name="files" [multiple]="true" chooseLabel="Seleccionar archivos" (onSelect)="onFileSelect($event)" [auto]="false" [customUpload]="true"></p-fileupload>
+    </div>
+
+    <div class="field full">
+        <button pButton type="submit" [label]="submitLabel" [disabled]="form.invalid"></button>
+    </div>
+</form>

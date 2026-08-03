@@ -1,20 +1,18 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
+import { IssueTable } from '../../issue-table/issue-table';
 import { ReportService } from '../../../services/report.service';
 import { OptionMenuService } from '../../../observable/option-menu/option-menu.service';
 
 @Component({
   selector: 'app-report-list',
   standalone: true,
-  imports: [CommonModule, TableModule, TagModule],
-  templateUrl: './report-list.html',
-  styleUrl: './report-list.css'
+  imports: [CommonModule, IssueTable],
+  templateUrl: './report-list.html'
 })
 export class ReportList implements OnInit {
-  private reportService = inject(ReportService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly reportService = inject(ReportService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listReport: any[] = [];
 

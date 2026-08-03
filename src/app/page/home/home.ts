@@ -12,10 +12,10 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './home.css'
 })
 export class Home implements OnInit {
-  private optionMenuService = inject(OptionMenuService);
-  private authService = inject(AuthService);
+  private  readonly optionMenuService = inject(OptionMenuService);
+  private readonly authService = inject(AuthService);
 
-  private adminCards = [
+  private readonly adminCards = [
     { title: 'Catálogo de libros', description: 'Consulta y registra los libros disponibles.', route: '/book/getall', icon: 'pi-book' },
     { title: 'Autores', description: 'Consulta y registra los autores del catálogo.', route: '/author/getall', icon: 'pi-users' },
     { title: 'Préstamos', description: 'Registra préstamos por DNI y controla las devoluciones.', route: '/loan/insert', icon: 'pi-send' },
@@ -24,7 +24,7 @@ export class Home implements OnInit {
     { title: 'Reportes', description: 'Da seguimiento a los reportes sobre libros o préstamos.', route: '/report/getall', icon: 'pi-exclamation-triangle' }
   ];
 
-  private studentCards = [
+  private readonly studentCards = [
     { title: 'Catálogo de libros', description: 'Explora los libros disponibles en la biblioteca.', route: '/book/getall', icon: 'pi-book' },
     { title: 'Sugerir un libro', description: 'Propón un libro que la biblioteca aún no tiene.', route: '/booksuggestion/insert', icon: 'pi-bookmark' },
     { title: 'Seguimiento de sugerencias', description: 'Revisa el estado de las sugerencias registradas.', route: '/booksuggestion/getall', icon: 'pi-list' },

@@ -9,12 +9,11 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   selector: 'app-member-list',
   standalone: true,
   imports: [CommonModule, TableModule, TagModule],
-  templateUrl: './member-list.html',
-  styleUrl: './member-list.css'
+  templateUrl: './member-list.html'
 })
 export class MemberList implements OnInit {
-  private memberService = inject(MemberService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly memberService = inject(MemberService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listMember: any[] = [];
 

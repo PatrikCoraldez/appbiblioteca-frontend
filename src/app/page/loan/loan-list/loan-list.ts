@@ -20,9 +20,9 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   styleUrl: './loan-list.css'
 })
 export class LoanList implements OnInit {
-  private loanService = inject(LoanService);
-  private messageService = inject(MessageService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly loanService = inject(LoanService);
+  private readonly messageService = inject(MessageService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listLoan: any[] = [];
 

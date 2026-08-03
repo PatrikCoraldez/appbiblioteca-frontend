@@ -4,9 +4,9 @@ import { environment } from '../environments/environments';
 
 @Injectable({ providedIn: 'root' })
 export class BookSuggestionService {
-  private apiUrl = `${environment.urlBase}/booksuggestion`;
+  private readonly apiUrl = `${environment.urlBase}/booksuggestion`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   getAll() {
     return this.http.get(`${this.apiUrl}/getall`);

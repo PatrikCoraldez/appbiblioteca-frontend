@@ -1,43 +1,12 @@
-<p-toast />
 <h2>Reportar Incidencia</h2>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
-    <div class="field">
-        <label>Categoría</label>
-        <p-select [options]="listCategory" optionLabel="name" optionValue="idCategory" formControlName="idCategory" placeholder="Selecciona una categoría" styleClass="w-full"></p-select>
-    </div>
-
-    <div class="field">
-        <label>Libro relacionado (opcional)</label>
-        <p-select [options]="listBook" optionLabel="title" optionValue="idBook" formControlName="idBook" placeholder="Selecciona un libro" styleClass="w-full"></p-select>
-    </div>
-
-    <div class="field">
-        <label>Nombre de quien reporta</label>
-        <input pInputText formControlName="reporterFullName" placeholder="Tu nombre completo" />
-    </div>
-
-    <div class="field">
-        <label>Persona involucrada (opcional)</label>
-        <input pInputText formControlName="personFullName" placeholder="Nombre de la persona involucrada" />
-    </div>
-
-    <div class="field">
-        <label>Fecha del incidente</label>
-        <p-datepicker formControlName="issueDate" dateFormat="yy-mm-dd" styleClass="w-full"></p-datepicker>
-    </div>
-
-    <div class="field full">
-        <label>Descripción</label>
-        <textarea pTextarea formControlName="description" rows="4" placeholder="Describe la incidencia"></textarea>
-    </div>
-
-    <div class="field full">
-        <label>Archivos adjuntos (opcional)</label>
-        <p-fileupload mode="basic" name="files" [multiple]="true" chooseLabel="Seleccionar archivos" (onSelect)="onFileSelect($event)" [auto]="false" [customUpload]="true"></p-fileupload>
-    </div>
-
-    <div class="field full">
-        <button pButton type="submit" label="Reportar Incidencia" [disabled]="form.invalid"></button>
-    </div>
-</form>
+<app-issue-form
+    [form]="form"
+    [listCategory]="listCategory"
+    [listBook]="listBook"
+    dateLabel="Fecha del incidente"
+    descriptionPlaceholder="Describe la incidencia"
+    submitLabel="Reportar Incidencia"
+    (fileSelect)="onFileSelect($event)"
+    (formSubmit)="onSubmit()">
+</app-issue-form>

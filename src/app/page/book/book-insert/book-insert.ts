@@ -22,12 +22,12 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   styleUrl: './book-insert.css'
 })
 export class BookInsert implements OnInit {
-  private fb = inject(FormBuilder);
-  private bookService = inject(BookService);
-  private categoryService = inject(CategoryService);
-  private authorService = inject(AuthorService);
-  private messageService = inject(MessageService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly fb = inject(FormBuilder);
+  private readonly bookService = inject(BookService);
+  private readonly categoryService = inject(CategoryService);
+  private readonly authorService = inject(AuthorService);
+  private readonly messageService = inject(MessageService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   form: FormGroup = this.fb.group({
     idCategory: ['', Validators.required],

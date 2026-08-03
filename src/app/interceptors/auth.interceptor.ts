@@ -7,9 +7,9 @@ import { AuthService } from '../services/auth.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
   private isRefreshing = false;
-  private refreshTokenSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+  private readonly refreshTokenSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 
-  constructor(private authService: AuthService) {}
+  constructor (private readonly authService: AuthService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (request.url.includes('/auth/login') || request.url.includes('/auth/refresh')) {
@@ -49,7 +49,7 @@ export class AuthInterceptor implements HttpInterceptor {
         switchMap((response: any) => {
           this.isRefreshing = false;
 
-          if (response && response.type === 'success') {
+          if (response?.type === 'success') {
             this.refreshTokenSubject.next(response.accessToken);
             return next.handle(this.addToken(request, response.accessToken));
           } else {

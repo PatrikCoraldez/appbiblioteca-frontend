@@ -8,14 +8,13 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   selector: 'app-author-list',
   standalone: true,
   imports: [CommonModule, TableModule],
-  templateUrl: './author-list.html',
-  styleUrl: './author-list.css'
+  templateUrl: './author-list.html'
 })
 export class AuthorList implements OnInit {
-  private authorService = inject(AuthorService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly authorService = inject(AuthorService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
-  listAuthor: any[] = [];
+   listAuthor: any[] = [];
 
   ngOnInit(): void {
     this.optionMenuService.setOption('authorgetall');

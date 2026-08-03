@@ -9,12 +9,11 @@ import { OptionMenuService } from '../../../observable/option-menu/option-menu.s
   selector: 'app-suggestion-list',
   standalone: true,
   imports: [CommonModule, TableModule, TagModule],
-  templateUrl: './suggestion-list.html',
-  styleUrl: './suggestion-list.css'
+  templateUrl: './suggestion-list.html'
 })
 export class SuggestionList implements OnInit {
-  private suggestionService = inject(BookSuggestionService);
-  private optionMenuService = inject(OptionMenuService);
+  private readonly suggestionService = inject(BookSuggestionService);
+  private readonly optionMenuService = inject(OptionMenuService);
 
   listSuggestion: any[] = [];
 

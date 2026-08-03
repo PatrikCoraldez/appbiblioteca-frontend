@@ -13,7 +13,7 @@
 
             <div class="field">
                 <label for="password">Contraseña</label>
-                <p-password formControlName="password" [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" />
+                <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" />
             </div>
 
             <button pButton type="submit" label="Ingresar" class="w-full" [disabled]="loginForm.invalid"></button>
