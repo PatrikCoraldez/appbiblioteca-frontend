@@ -9,7 +9,7 @@
 
                 <div class="main-menu-trigger">
                     <button pButton type="button" icon="pi pi-bars" label="Menú" class="p-button-text menu-toggle-btn" (click)="mainMenu.toggle($event)"></button>
-                    <p-menu #mainMenu [model]="mainMenuItems" [popup]="true" />
+                    <p-menu #mainMenu [model]="mainMenuItems" [popup]="true" appendTo="body" />
                 </div>
             </div>
 
@@ -23,7 +23,7 @@
                         <span class="notification-badge">{{overdueCount}}</span>
                     }
                 </div>
-                <p-menu #notificationMenu [model]="notificationItems" [popup]="true" />
+                <p-menu #notificationMenu [model]="notificationItems" [popup]="true" appendTo="body" />
 
                 <div class="user-profile" (click)="menu.toggle($event)">
                     <p-avatar
@@ -36,7 +36,8 @@
                 <p-menu
                     #menu
                     [model]="profileItems"
-                    [popup]="true" />
+                    [popup]="true" 
+                    appendTo="body" />
             </div>
         </header>
 

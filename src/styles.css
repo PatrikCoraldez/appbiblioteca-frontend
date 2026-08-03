@@ -165,3 +165,20 @@ html, body {
         border-radius: 10px;
     }
 }
+/* ===== Estilo mejorado para los menús desplegables (perfil, notificaciones, menú principal) ===== */
+.p-menu {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    min-width: 200px;
+}
+
+.p-menu .p-menuitem-link {
+    padding: 0.65rem 1rem !important;
+}
+
+@media (max-width: 640px) {
+    .p-menu {
+        min-width: 180px;
+        max-width: calc(100vw - 24px);
+    }
+}
