@@ -182,3 +182,42 @@ html, body {
         max-width: calc(100vw - 24px);
     }
 }
+/* ===== Mejora general de tablas (PrimeNG p-table) en pantallas pequeñas ===== */
+@media (max-width: 640px) {
+    .p-datatable {
+        font-size: 0.85rem;
+    }
+
+    .p-datatable-table-container {
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        box-shadow: inset -12px 0 12px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .p-datatable-thead > tr > th {
+        white-space: nowrap;
+        padding: 0.6rem 0.75rem !important;
+        background-color: #f4f6f9 !important;
+    }
+
+    .p-datatable-tbody > tr > td {
+        padding: 0.6rem 0.75rem !important;
+        white-space: nowrap;
+    }
+
+    /* Deja que solo la primera columna (normalmente el nombre/título) pueda ajustar texto en varias líneas */
+    .p-datatable-tbody > tr > td:first-child {
+        white-space: normal;
+        min-width: 140px;
+    }
+
+    /* Aviso visual de "desliza para ver más" debajo de cada tabla */
+    .page-card.wide::after {
+        content: "← Desliza la tabla para ver más columnas →";
+        display: block;
+        text-align: center;
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-top: 0.5rem;
+    }
+}
