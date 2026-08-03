@@ -4,6 +4,7 @@
 html, body {
     height: 100%;
     margin: 0;
+    overflow: hidden;
     font-family: 'Segoe UI', Roboto, sans-serif;
     background-color: #f4f6f9;
 }
@@ -11,7 +12,17 @@ html, body {
 .layout-container {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    height: 100vh;
+}
+
+.layout-topbar {
+    flex-shrink: 0;
+}
+
+.layout-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .layout-topbar {
@@ -220,10 +231,4 @@ html, body {
         color: #9ca3af;
         margin-top: 0.5rem;
     }
-}
-/* ===== Header fijo (siempre visible al hacer scroll) ===== */
-.layout-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 }
