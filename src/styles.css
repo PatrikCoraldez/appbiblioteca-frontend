@@ -221,3 +221,9 @@ html, body {
         margin-top: 0.5rem;
     }
 }
+/* ===== Header fijo (siempre visible al hacer scroll) ===== */
+.layout-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
