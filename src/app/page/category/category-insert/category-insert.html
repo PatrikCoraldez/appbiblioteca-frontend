@@ -1,0 +1,13 @@
+<p-toast />
+<div class="page-card">
+    <h2>Registrar Categoría</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+        <div class="field full">
+            <label for="name">Nombre</label>
+            <input id="name" pInputText formControlName="name" placeholder="Nombre de la categoría" />
+        </div>
+        <div class="field full">
+            <button pButton type="submit" label="Registrar Categoría" [disabled]="form.invalid"></button>
+        </div>
+    </form>
+</div>

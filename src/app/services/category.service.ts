@@ -11,4 +11,8 @@ export class CategoryService {
   getAll() {
     return this.http.get(`${this.apiUrl}/getall`);
   }
+
+  insert(payload: any) {
+    return this.http.post(`${this.apiUrl}/insert`, payload);
+  }
 }

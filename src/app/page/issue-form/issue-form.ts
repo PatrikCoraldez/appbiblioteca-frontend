@@ -13,7 +13,8 @@ import { ToastModule } from 'primeng/toast';
   selector: 'app-issue-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, InputTextModule, TextareaModule, SelectModule, DatePickerModule, ButtonModule, FileUploadModule, ToastModule],
-  templateUrl: './issue-form.html'
+  templateUrl: './issue-form.html',
+  styleUrl: './issue-form.css'
 })
 export class IssueForm {
   @Input() form!: FormGroup;
@@ -22,6 +23,7 @@ export class IssueForm {
   @Input() dateLabel = 'Fecha';
   @Input() descriptionPlaceholder = 'Describe el problema';
   @Input() submitLabel = 'Enviar';
+  @Input() maxDate: Date | null = null;
 
   @Output() fileSelect = new EventEmitter<any>();
   @Output() formSubmit = new EventEmitter<void>();

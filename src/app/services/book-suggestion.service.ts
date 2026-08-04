@@ -19,4 +19,8 @@ export class BookSuggestionService {
   getByCode(code: string) {
     return this.http.get(`${this.apiUrl}/getbycode/${code}`);
   }
+
+  updateStatus(idBooksuggestion: string, status: string, comment?: string) {
+    return this.http.post(`${this.apiUrl}/updatestatus/${idBooksuggestion}`, { status, comment: comment || null });
+  }
 }

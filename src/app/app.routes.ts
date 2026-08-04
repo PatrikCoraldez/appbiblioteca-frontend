@@ -14,6 +14,7 @@ import { LoanList } from './page/loan/loan-list/loan-list';
 import { MemberList } from './page/member/member-list/member-list';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
+import { CategoryInsert } from './page/category/category-insert/category-insert';
 
 const ADMIN_ONLY = ['Administrador'];
 
@@ -24,7 +25,7 @@ export const routes: Routes = [
     // Catálogo: los estudiantes solo consultan, el admin además registra libros
     { path: 'book/getall', component: BookList, canActivate: [authGuard] },
     { path: 'book/insert', component: BookInsert, canActivate: [authGuard, roleGuard(ADMIN_ONLY)] },
-
+{ path: 'category/insert', component: CategoryInsert, canActivate: [authGuard, roleGuard(ADMIN_ONLY)] },
     // Autores: gestión exclusiva del administrador
     { path: 'author/insert', component: AuthorInsert, canActivate: [authGuard, roleGuard(ADMIN_ONLY)] },
     { path: 'author/getall', component: AuthorList, canActivate: [authGuard, roleGuard(ADMIN_ONLY)] },

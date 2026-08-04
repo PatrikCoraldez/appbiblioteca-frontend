@@ -8,8 +8,7 @@ import { ReportService } from '../../../services/report.service';
   selector: 'app-report-insert',
   standalone: true,
   imports: [CommonModule, IssueForm],
-  templateUrl: './report-insert.html',
-  styleUrl: './report-insert.css'
+  templateUrl: './report-insert.html'
 })
 export class ReportInsert extends IssueInsertBase {
   private readonly reportService = inject(ReportService);

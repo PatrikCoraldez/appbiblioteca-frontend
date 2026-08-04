@@ -1,5 +1,23 @@
+<p-toast />
 <div class="page-card wide">
 <h2>Listado de Reportes</h2>
 
-<app-issue-table [items]="listReport" emptyMessage="No hay reportes registrados."></app-issue-table>
+<app-issue-table
+    [items]="listReport"
+    emptyMessage="No hay reportes registrados."
+    [showReviewButton]="true"
+    idField="idReport"
+    (review)="openReviewDialog($event)">
+</app-issue-table>
 </div>
+
+<p-dialog header="Confirmar revisión" [(visible)]="reviewDialogVisible" [modal]="true" [style]="{ width: '420px' }">
+    <div class="field">
+        <label>Comentario (opcional)</label>
+        <textarea pTextarea rows="4" [(ngModel)]="reviewComment" placeholder="Notas sobre la revisión..." class="w-full"></textarea>
+    </div>
+    <div class="dialog-actions">
+        <button pButton type="button" label="Cancelar" severity="secondary" (click)="reviewDialogVisible = false"></button>
+        <button pButton type="button" label="Confirmar revisión" (click)="confirmReview()"></button>
+    </div>
+</p-dialog>

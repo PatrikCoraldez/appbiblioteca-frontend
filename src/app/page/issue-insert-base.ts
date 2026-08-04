@@ -13,13 +13,15 @@ export abstract class IssueInsertBase implements OnInit {
   protected readonly messageService = inject(MessageService);
   protected readonly optionMenuService = inject(OptionMenuService);
 
+  maxDate = new Date();
+
   form: FormGroup = this.fb.group({
     idCategory: ['', Validators.required],
     idBook: [''],
     reporterFullName: ['', Validators.required],
     personFullName: [''],
     description: ['', Validators.required],
-    issueDate: ['', Validators.required]
+    issueDate: ['', [Validators.required, this.maxDateValidator]]
   });
 
   listCategory: any[] = [];
@@ -39,6 +41,14 @@ export abstract class IssueInsertBase implements OnInit {
     this.bookService.getAll().subscribe({
       next: (response: any) => this.listBook = response.listBook || []
     });
+  }
+
+  private maxDateValidator(control: any) {
+    if (!control.value) return null;
+    const selected = new Date(control.value);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+    return selected > today ? { maxDateExceeded: true } : null;
   }
 
   onFileSelect(event: any): void {

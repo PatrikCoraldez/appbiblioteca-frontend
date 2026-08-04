@@ -1,3 +1,4 @@
+<p-toast />
 <div class="page-card wide">
 <h2>Listado de Sugerencias de Libros</h2>
 
@@ -8,8 +9,10 @@
             <th>Título sugerido</th>
             <th>Solicitante</th>
             <th>Categoría</th>
+            <th>Comentario</th>
             <th>Estado</th>
             <th>Fecha</th>
+            <th></th>
         </tr>
     </ng-template>
     <ng-template pTemplate="body" let-item>
@@ -18,14 +21,38 @@
             <td>{{item.title}}</td>
             <td>{{item.personFullName}}</td>
             <td>{{item.categoryName}}</td>
+            <td>
+                @if (item.adminComment) {
+                    <i class="pi pi-comment" [pTooltip]="item.adminComment" tooltipPosition="top"></i>
+                } @else {
+                    <span>—</span>
+                }
+            </td>
             <td><p-tag [value]="item.status"></p-tag></td>
             <td>{{item.createdAt}}</td>
+            <td>
+                @if (item.status === 'Pendiente de revisión') {
+                    <button pButton type="button" size="small" severity="success" label="Aceptar" (click)="openDecisionDialog(item.idBooksuggestion, 'Visto')" class="mr-2"></button>
+                    <button pButton type="button" size="small" severity="danger" label="Rechazar" (click)="openDecisionDialog(item.idBooksuggestion, 'Rechazado')"></button>
+                }
+            </td>
         </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">
         <tr>
-            <td colspan="6">No hay sugerencias registradas.</td>
+            <td colspan="8">No hay sugerencias registradas.</td>
         </tr>
     </ng-template>
 </p-table>
 </div>
+
+<p-dialog [header]="selectedStatus === 'Visto' ? 'Aceptar sugerencia' : 'Rechazar sugerencia'" [(visible)]="decisionDialogVisible" [modal]="true" [style]="{ width: '420px' }">
+    <div class="field">
+        <label>Comentario (opcional)</label>
+        <textarea pTextarea rows="4" [(ngModel)]="decisionComment" placeholder="Motivo o comentario para el solicitante..." class="w-full"></textarea>
+    </div>
+    <div class="dialog-actions">
+        <button pButton type="button" label="Cancelar" severity="secondary" (click)="decisionDialogVisible = false"></button>
+        <button pButton type="button" label="Confirmar" (click)="confirmDecision()"></button>
+    </div>
+</p-dialog>

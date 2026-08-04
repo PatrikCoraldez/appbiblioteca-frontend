@@ -15,4 +15,8 @@ export class ReportService {
   insert(formData: FormData) {
     return this.http.post(`${this.apiUrl}/insert`, formData);
   }
+
+  review(idReport: string, comment?: string) {
+    return this.http.post(`${this.apiUrl}/review/${idReport}`, { comment: comment || null });
+  }
 }

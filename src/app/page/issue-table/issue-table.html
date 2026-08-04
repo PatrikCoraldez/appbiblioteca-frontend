@@ -6,6 +6,7 @@
         <th scope="col">Categoría</th>
         <th scope="col">Estado</th>
         <th scope="col">Fecha</th>
+        @if (showReviewButton) { <th scope="col"></th> }
     </tr>
 </ng-template>
     <ng-template pTemplate="body" let-item>
@@ -15,11 +16,18 @@
             <td>{{item.categoryName}}</td>
             <td><p-tag [value]="item.status"></p-tag></td>
             <td>{{item.createdAt}}</td>
+            @if (showReviewButton) {
+                <td>
+                    @if (item.status === 'Pendiente de revisión') {
+                        <button pButton type="button" size="small" label="Confirmar revisión" (click)="onReview(item)"></button>
+                    }
+                </td>
+            }
         </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">
         <tr>
-            <td colspan="5">{{emptyMessage}}</td>
+            <td [attr.colspan]="showReviewButton ? 6 : 5">{{emptyMessage}}</td>
         </tr>
     </ng-template>
 </p-table>

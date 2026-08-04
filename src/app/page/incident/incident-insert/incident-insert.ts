@@ -8,8 +8,7 @@ import { IncidentService } from '../../../services/incident.service';
   selector: 'app-incident-insert',
   standalone: true,
   imports: [CommonModule, IssueForm],
-  templateUrl: './incident-insert.html',
-  styleUrl: './incident-insert.css'
+  templateUrl: './incident-insert.html'
 })
 export class IncidentInsert extends IssueInsertBase {
   private readonly incidentService = inject(IncidentService);

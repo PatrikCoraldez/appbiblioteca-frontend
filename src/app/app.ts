@@ -39,6 +39,7 @@ export class App implements OnInit {
 
 	// 'roles: []' significa visible para cualquier usuario autenticado
 	menuOptions: any[] = [
+		{ id: 'categoryinsert', route: '/category/insert', icon: 'tags', text: 'Nueva Categoría', roles: ['Administrador'], active: false },
 		{ id: '', route: '/', icon: 'home', text: 'Inicio', roles: [], active: false },
 		{ id: 'bookgetall', route: '/book/getall', icon: 'book', text: 'Catálogo', roles: [], active: false },
 		{ id: 'bookinsert', route: '/book/insert', icon: 'plus', text: 'Nuevo Libro', roles: ['Administrador'], active: false },
