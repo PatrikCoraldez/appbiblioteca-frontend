@@ -5,14 +5,14 @@
 <p-table [value]="listSuggestion" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
         <tr>
-            <th>Código</th>
-            <th>Título sugerido</th>
-            <th>Solicitante</th>
-            <th>Categoría</th>
-            <th>Comentario</th>
-            <th>Estado</th>
-            <th>Fecha</th>
-            <th></th>
+            <th scope="col">Código</th>
+            <th scope="col">Título sugerido</th>
+            <th scope="col">Solicitante</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Comentario</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Fecha</th>
+            <th scope="col"></th>
         </tr>
     </ng-template>
     <ng-template pTemplate="body" let-item>
@@ -48,8 +48,8 @@
 
 <p-dialog [header]="selectedStatus === 'Visto' ? 'Aceptar sugerencia' : 'Rechazar sugerencia'" [(visible)]="decisionDialogVisible" [modal]="true" [style]="{ width: '420px' }">
     <div class="field">
-        <label>Comentario (opcional)</label>
-        <textarea pTextarea rows="4" [(ngModel)]="decisionComment" placeholder="Motivo o comentario para el solicitante..." class="w-full"></textarea>
+        <label for="decisionComment">Comentario (opcional)</label>
+        <textarea id="decisionComment" pTextarea rows="4" [(ngModel)]="decisionComment" placeholder="Motivo o comentario para el solicitante..." class="w-full"></textarea>
     </div>
     <div class="dialog-actions">
         <button pButton type="button" label="Cancelar" severity="secondary" (click)="decisionDialogVisible = false"></button>

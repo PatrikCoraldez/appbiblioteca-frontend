@@ -13,8 +13,8 @@
 
 <p-dialog header="Confirmar revisión" [(visible)]="reviewDialogVisible" [modal]="true" [style]="{ width: '420px' }">
     <div class="field">
-        <label>Comentario (opcional)</label>
-        <textarea pTextarea rows="4" [(ngModel)]="reviewComment" placeholder="Notas sobre la revisión..." class="w-full"></textarea>
+        <label for="reviewComment">Comentario (opcional)</label>
+        <textarea id="reviewComment" pTextarea rows="4" [(ngModel)]="reviewComment" placeholder="Notas sobre la revisión..." class="w-full"></textarea>
     </div>
     <div class="dialog-actions">
         <button pButton type="button" label="Cancelar" severity="secondary" (click)="reviewDialogVisible = false"></button>
