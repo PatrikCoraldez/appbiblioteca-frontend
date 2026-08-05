@@ -14,34 +14,26 @@
             </div>
 
             <div class="topbar-right">
-                <div class="notification-wrapper"
-                     role="button"
-                     tabindex="0"
-                     (click)="notificationMenu.toggle($event)"
-                     (keyup.enter)="notificationMenu.toggle($event)"
-                     (keyup.space)="notificationMenu.toggle($event)">
+                <div class="notification-wrapper">
                     <p-button
                         icon="pi pi-bell"
                         [text]="true"
-                        severity="contrast" />
+                        severity="contrast"
+                        ariaLabel="Notificaciones"
+                        (onClick)="notificationMenu.toggle($event)" />
                     @if (overdueCount > 0) {
                         <span class="notification-badge">{{overdueCount}}</span>
                     }
                 </div>
                 <p-menu #notificationMenu [model]="notificationItems" [popup]="true" appendTo="body" />
 
-                <div class="user-profile"
-                     role="button"
-                     tabindex="0"
-                     (click)="menu.toggle($event)"
-                     (keyup.enter)="menu.toggle($event)"
-                     (keyup.space)="menu.toggle($event)">
+                <button type="button" class="user-profile" (click)="menu.toggle($event)">
                     <p-avatar
                         icon="pi pi-user"
                         shape="circle" />
                     <span class="username">{{displayName}} <small class="role-badge">{{roleLabel}}</small></span>
                     <i class="pi pi-angle-down"></i>
-                </div>
+                </button>
 
                 <p-menu
                     #menu

@@ -93,6 +93,11 @@ html, body {
     align-items: center;
     gap: 0.5rem;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
 }
 
 .layout-body {
