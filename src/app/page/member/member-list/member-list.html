@@ -4,13 +4,13 @@
 <p-table [value]="listMember" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
         <tr>
-            <th>DNI</th>
-            <th>Nombres</th>
-            <th>Apellidos</th>
-            <th>Correo</th>
-            <th>Teléfono</th>
-            <th>Préstamos activos</th>
-            <th>Estado</th>
+            <th scope="col">DNI</th>
+            <th scope="col">Nombres</th>
+            <th scope="col">Apellidos</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Préstamos activos</th>
+            <th scope="col">Estado</th>
         </tr>
     </ng-template>
     <ng-template pTemplate="body" let-item>

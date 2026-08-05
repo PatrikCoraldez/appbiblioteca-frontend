@@ -14,7 +14,12 @@
             </div>
 
             <div class="topbar-right">
-                <div class="notification-wrapper" (click)="notificationMenu.toggle($event)">
+                <div class="notification-wrapper"
+                     role="button"
+                     tabindex="0"
+                     (click)="notificationMenu.toggle($event)"
+                     (keyup.enter)="notificationMenu.toggle($event)"
+                     (keyup.space)="notificationMenu.toggle($event)">
                     <p-button
                         icon="pi pi-bell"
                         [text]="true"
@@ -25,7 +30,12 @@
                 </div>
                 <p-menu #notificationMenu [model]="notificationItems" [popup]="true" appendTo="body" />
 
-                <div class="user-profile" (click)="menu.toggle($event)">
+                <div class="user-profile"
+                     role="button"
+                     tabindex="0"
+                     (click)="menu.toggle($event)"
+                     (keyup.enter)="menu.toggle($event)"
+                     (keyup.space)="menu.toggle($event)">
                     <p-avatar
                         icon="pi pi-user"
                         shape="circle" />

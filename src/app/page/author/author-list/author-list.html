@@ -4,9 +4,9 @@
     <p-table [value]="listAuthor" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
             <tr>
-                <th>Nombres</th>
-                <th>Apellidos</th>
-                <th>Nacionalidad</th>
+                <th scope="col">Nombres</th>
+                <th scope="col">Apellidos</th>
+                <th scope="col">Nacionalidad</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-item>

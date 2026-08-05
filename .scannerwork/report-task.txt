@@ -2,5 +2,5 @@ projectKey=frontend-biblioteca
 serverUrl=http://localhost:9000
 serverVersion=26.7.0.124771
 dashboardUrl=http://localhost:9000/dashboard?id=frontend-biblioteca
-ceTaskId=afb9c7a7-0b18-4370-a7f9-aa2d2e21fd4e
-ceTaskUrl=http://localhost:9000/api/ce/task?id=afb9c7a7-0b18-4370-a7f9-aa2d2e21fd4e
+ceTaskId=5804a307-6b64-470a-9a20-861b82c746f2
+ceTaskUrl=http://localhost:9000/api/ce/task?id=5804a307-6b64-470a-9a20-861b82c746f2

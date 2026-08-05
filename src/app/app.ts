@@ -98,7 +98,7 @@ export class App implements OnInit {
 
 		this.optionMenuService.data$().pipe(delay(0)).subscribe({
 			next: (response: any) => {
-				this.menuOptions.map(x => x.active = false);
+	this.menuOptions.forEach(x => x.active = false);
 
 				this.menuOptions.every((element: any) => {
 					if (element.id == response) {

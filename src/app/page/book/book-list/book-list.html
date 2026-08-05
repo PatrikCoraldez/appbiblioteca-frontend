@@ -4,11 +4,11 @@
 <p-table [value]="listBook" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
         <tr>
-            <th>Título</th>
-            <th>Autor</th>
-            <th>Categoría</th>
-            <th>Disponibles</th>
-            <th>Estado</th>
+            <th scope="col">Título</th>
+            <th scope="col">Autor</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Disponibles</th>
+            <th scope="col">Estado</th>
         </tr>
     </ng-template>
     <ng-template pTemplate="body" let-item>

@@ -1,18 +1,18 @@
-    <p-toast />
+<p-toast />
     <div class="page-card wide">
         <h2>Listado de Préstamos</h2>
 
         <p-table [value]="listLoan" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
             <tr>
-                <th>Libro</th>
-                <th>DNI</th>
-                <th>Prestatario</th>
-                <th>Fecha préstamo</th>
-                <th>Fecha límite</th>
-                <th>Observaciones</th>
-                <th>Estado</th>
-                <th></th>
+                <th scope="col">Libro</th>
+                <th scope="col">DNI</th>
+                <th scope="col">Prestatario</th>
+                <th scope="col">Fecha préstamo</th>
+                <th scope="col">Fecha límite</th>
+                <th scope="col">Observaciones</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="sr-only">Acciones</span></th>
             </tr>
         </ng-template>
 
@@ -63,8 +63,9 @@
 
     <p-dialog header="Registrar devolución" [(visible)]="returnDialogVisible" [modal]="true" [style]="{ width: '420px' }">
         <div class="field">
-            <label>Observaciones sobre el estado del libro (opcional)</label>
+            <label for="returnNotes">Observaciones sobre el estado del libro (opcional)</label>
             <textarea 
+                id="returnNotes"
                 pTextarea 
                 rows="4" 
                 [(ngModel)]="returnNotes" 
